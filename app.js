@@ -12,13 +12,16 @@ const port = process.env.PORT || 3000;
 const verifyToken = process.env.VERIFY_TOKEN;
 
 // Route for GET requests
+console.log('APP RUNING');
 app.get('/', (req, res) => {
   const { 'hub.mode': mode, 'hub.challenge': challenge, 'hub.verify_token': token } = req.query;
 
+  console.log('STARTING WEBHOOK VERIFICATION');
   if (mode === 'subscribe' && token === verifyToken) {
     console.log('WEBHOOK VERIFIED');
     res.status(200).send(challenge);
   } else {
+    console.log('FAILED WEBHOOK VERIFICATION');
     res.status(403).end();
   }
 });
